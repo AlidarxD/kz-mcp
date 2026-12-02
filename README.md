@@ -34,6 +34,38 @@ KZ_MCP_LAW_DATA_DIR=../kz-law-llm/data kz-mcp
 claude mcp add kz-mcp -- uv --directory /path/to/kz-mcp run kz-mcp
 ```
 
+### Streamable HTTP
+
+```bash
+kz-mcp --transport http --host 0.0.0.0 --port 8000     # POST http://host:8000/mcp
+claude mcp add --transport http kz-mcp https://mcp.example.kz/mcp \
+  --header "Authorization: Bearer $KZ_MCP_TOKEN"
+```
+
+The HTTP transport is **stateless** (MCP 2026-07-28): no session lives in the process, so
+replicas scale behind a plain load balancer and shared state (cache, rate-limit counters) lives
+in Redis. Responses are JSON, not SSE.
+
+| Layer | Behaviour |
+|---|---|
+| Rate limit | per client (token fingerprint, or remote address without a token), fixed one-minute window in Redis (`INCR` + `EXPIRE`), in-process fallback; `429` + `Retry-After` + `RateLimit-*` headers |
+| Transport security | `Host` allow-list against DNS rebinding (automatic for localhost binds), request body limit → `413` |
+| Authorization | OAuth 2.1 **resource server**: `401` with an RFC 9728 `WWW-Authenticate` challenge, protected-resource metadata at `/.well-known/oauth-protected-resource/mcp`, required scopes → `403` |
+| Health | `GET /healthz` (not rate limited) |
+
+Authorization modes (`KZ_MCP_AUTH_MODE`):
+
+- `none` — open, for localhost.
+- `static` — shared bearer tokens per client (`KZ_MCP_AUTH_STATIC_TOKENS='{"ci": "…"}'`, ≥ 32
+  characters), compared as SHA-256 digests in constant time. For development and private
+  deployments.
+- `jwt` — access tokens from an external authorization server (Keycloak, Auth0, Entra ID …):
+  signature against its JWKS (cached, refetched on an unknown `kid` at most once a minute),
+  `iss`, `aud` (RFC 8707 resource indicator, defaults to `KZ_MCP_RESOURCE_SERVER_URL`), `exp`,
+  `nbf`; scopes from `scope` or `scp`. `alg: none` and HMAC tokens are refused.
+
+The server never issues tokens itself.
+
 ## Tools
 
 | Tool | Description |

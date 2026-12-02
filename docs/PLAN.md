@@ -96,7 +96,8 @@ Prompts: `explain_article`, `compare_ru_kk`, `company_due_diligence`.
 |---|---|---|
 | **M1** | skeleton, settings, stdio transport, retrieval adapter (kz_law_retrieval + fixture), `search_law`, `get_law_article`, law resources, prompts, schema contract tests, e2e over stdio, CI (ruff, mypy --strict, pytest) | tests green, pushed |
 | **M2** | upstream HTTP layer (timeouts, retry/backoff), Redis cache + in-memory fallback, offline snapshots, `exchange_rates`, `company_by_bin` with BIN checksum, recorded-response integration tests | tests green, pushed |
-| M3 | Streamable HTTP, OAuth 2.1 resource server + static-token mode, Redis per-client rate limiting, request size limits, open-data tools | |
+| **M3** | stateless Streamable HTTP, OAuth 2.1 resource server (JWT/JWKS + static-token mode, RFC 9728 metadata), Redis per-client rate limiting, Host allow-list, request size limits, `/healthz`, HTTP e2e | tests green, pushed |
+| M3b | open-data tools (`open_data_search`, `open_data_get`) | |
 | M4 | JSON logs, OpenTelemetry per tool call, Prometheus metrics, compose with Prometheus + Grafana + dashboard, load test | |
 | M5 | `uvx kz-mcp` packaging, PyPI / MCP registry metadata, Docker, README client snippets, ARCHITECTURE, ADRs, Limitations | |
 
