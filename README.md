@@ -1,5 +1,8 @@
 # kz-mcp
 
+[![CI](https://github.com/AlidarxD/kz-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/AlidarxD/kz-mcp/actions/workflows/ci.yml)
+· Python 3.12 · MCP spec 2026-07-28 · stdio and stateless Streamable HTTP
+
 An [MCP](https://modelcontextprotocol.io) server that gives any MCP client (Claude Desktop,
 Claude Code, Cursor, …) access to Kazakhstan public data:
 
@@ -20,8 +23,8 @@ uv venv -p 3.12 && uv pip install -e ".[dev]"
 kz-mcp                      # stdio server, bundled demo corpus
 ```
 
-With the full legal index from [kz-law-llm](https://github.com/AlidarXD/kz-law-llm)
-(private for now; expects a checkout next to this repo):
+With the full legal index from [kz-law-llm](https://github.com/AlidarxD/kz-law-llm)
+(expects a checkout with a built index next to this repo):
 
 ```bash
 uv pip install -e ".[law]"

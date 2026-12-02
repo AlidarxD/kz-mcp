@@ -33,7 +33,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Real legal retrieval (BM25 + e5 ONNX + RRF + cross-encoder) from kz-law-llm.
-# kz-law-llm is private for now: resolved from a local checkout via [tool.uv.sources].
+# Resolved from a local kz-law-llm checkout via [tool.uv.sources]: the index lives there too.
 law = ["kz-law-retrieval[dense]"]
 dev = [
     "pytest>=8.3",
